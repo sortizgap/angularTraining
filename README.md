@@ -193,3 +193,40 @@ Notes and tips
 
 See it live in this repo
 - src/app/ng-template-demo/ng-template-demo-page.component.ts — includes examples showing named context and $implicit with repeated instantiation.
+
+
+## Angular Good Practices
+
+- Use Standalone Components for feature isolation and simpler imports where appropriate.
+- Prefer OnPush-like patterns (signals/computed or push pipe) and immutable data to reduce change detection work.
+- Typed APIs: leverage strict TypeScript settings, typed forms, and explicit interfaces.
+- Smart vs. Presentational: keep containers thin (data fetching/state) and components dumb (inputs/outputs) when composition grows.
+- Signals and RxJS interop: use signals for local UI state and RxJS for async streams; convert between them thoughtfully.
+- TrackBy in ngFor to avoid excessive DOM churn.
+- Unsubscribe when using manual subscriptions (or use takeUntilDestroyed/AsyncPipe).
+- Accessibility: semantic HTML, ARIA when needed, focus management for dialogs/menus.
+- Routing structure: lazy-load features, route guards/resolvers where suitable.
+- Folder structure: group by feature; colocate components, services, and tests.
+
+### Performance — do
+- Use OnPush-like CD: prefer signals/computed or ChangeDetectionStrategy.OnPush to limit checks.
+- Immutable updates: replace arrays/objects instead of mutating; helps trackBy and CD.
+- trackBy for ngFor: provide a stable id-based trackBy to minimize DOM re-renders.
+- Async data: prefer `async` pipe or `toSignal()` over manual subscribe; auto-unsubscribes.
+- Memoize derived values: use `computed()` or pure pipes for expensive derivations.
+- Defer/lazy-load heavy features, routes, or components; use Angular `@defer` where suitable.
+- Virtualize large lists and paginate server-side when data is big.
+- Cache HTTP results where appropriate (e.g., shareReplay) and enable server/browser caching.
+- Avoid global listeners: scope event handlers; use `passive` listeners for scroll/touch when safe.
+- Measure: use Angular DevTools, Performance tab, and profiler marks before/after changes.
+
+### Performance — avoid
+- Don’t bind heavy functions directly in templates (e.g., sorting/filtering); precompute in component.
+- Don’t mutate inputs or shared state; it breaks predictability and forces re-renders.
+- Avoid needless subscriptions; prefer async pipe/signals, and always unsubscribe if you must subscribe.
+- Avoid creating new objects in templates (e.g., `[style]="{...}"`) each change detection tick.
+- Avoid huge component trees inside one view; split into smaller components with clear inputs/outputs.
+- Don’t fetch on every change; debounce/throttle user input and cache results when valid.
+- Don’t load everything upfront; lazy-load routes and heavy dependencies.
+
+> Keep it simple and measurable—optimize where it matters, guided by real profiling data.

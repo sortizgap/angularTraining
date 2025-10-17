@@ -1,4 +1,5 @@
 import {Component, computed, effect, signal} from '@angular/core';
+import {BehaviorSubject} from "rxjs";
 
 @Component({
     selector: 'app-signals-demo',
@@ -38,6 +39,8 @@ export class SignalsDemoComponent {
     readonly count = signal(0);
     readonly count2 = signal(1);
 
+    countSubj = new BehaviorSubject(0)
+
     // A computed signal derived from count
     readonly doubleCount = computed(() => this.count() * 2);
 
@@ -49,11 +52,21 @@ export class SignalsDemoComponent {
         /*console.log('Effect Count2 changed to', this.count2());*/
     });
 
+    constructor() {
+        this.countSubj.subscribe((val) => {
+            console.log('Subject Count changed to', val);
+        })
+    }
+
     increment() {
-        /*this.count.update(v => v + 1);
-        this.count.update(v => v + 1);*/
+        this.count.update(v => v + 1);
+        this.count.update(v => v + 1);
         this.count.update(v => v + 1);
         this.count2.update(v => v + 1);
+
+        this.countSubj.next(this.countSubj.value + 1)
+        this.countSubj.next(this.countSubj.value + 1)
+        this.countSubj.next(this.countSubj.value + 1)
     }
 
     decrement() {

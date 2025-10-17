@@ -1,4 +1,4 @@
-import {Component} from '@angular/core';
+import {AfterViewInit, Component, ElementRef, ViewChild} from '@angular/core';
 
 @Component({
     selector: 'app-content-queries',
@@ -17,5 +17,11 @@ import {Component} from '@angular/core';
         </div>
     `
 })
-export class ContentQueriesComponent {
+export class ContentQueriesComponent implements AfterViewInit {
+
+    @ViewChild('defaultTitle') title?: ElementRef<HTMLHeadingElement>;
+
+    ngAfterViewInit(): void {
+        console.log(this.title);
+    }
 }
